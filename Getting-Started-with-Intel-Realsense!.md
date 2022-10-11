@@ -1,5 +1,7 @@
 Intel Realsense cameras are have not been tested with VMs, so proceed on a VM at your own risk!
 
+For more detailed information, please visit this page: https://github.com/IntelRealSense/realsense-ros
+
 This guidance is for ROS 1 Noetic on Ubuntu 20.04. These instructions should not be used for Jetson installation! (Use this link for those instructions: https://github.com/IntelRealSense/librealsense/blob/master/doc/installation_jetson.md)
 
 By the end of this guide you will be able to publish RGB and depth ROS topics, as well as IMU data, from a Realsense camera!
@@ -38,4 +40,25 @@ _sudo make uninstall && make clean && make && sudo make install_
 
 You should now be able to run "realsense_viewer" to verify the installation was a success!
 
+### Install Intel RealSense ROS from Sources
 
+Navigate to your catkin_ws/src directory, then download the RealSense ROS package:
+
+_git clone https://github.com/IntelRealSense/realsense-ros.git_
+
+Make sure you have the ddynamic_reconfigure package as well with this command, also while in the same src directory:
+
+_git clone https://github.com/pal-robotics/ddynamic_reconfigure.git_
+
+Use
+
+_catkin_make_
+_source devel/setup.bash_
+
+to build your workspace. Done~ Run
+
+_roslaunch realsense2_camera rs_camera.launch_
+
+To check your installation. To change which topics are published (such as IMU based topics), go to /catkin_ws/src/realsense-ros/realsense2_camera/launch/rs_camera.launch
+
+"enable_gyro" and "enable_accel" are particularly important, but feel free to play around with the settings!
