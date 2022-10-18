@@ -32,6 +32,8 @@ _./scripts/patch-realsense-ubuntu-lts.sh_
 
 Next, build the SDK:
 
+cd CMake
+
 _cmake ../ -DBUILD_EXAMPLES=true_
 
 Recomplie and install librealsense binaries (yes this line was plagiarized)
